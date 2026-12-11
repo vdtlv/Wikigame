@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Language } from '../App';
 import { getTranslation } from '../translations';
 import type { PreviousGame } from '../utils/previousGames';
+import { track } from '../utils/analytics';
 import { prepareShare, shareResult, type PreparedShare } from '../utils/shareResult';
 
 // Share CTA (win screen) or icon-only button (previous games)
@@ -26,6 +27,12 @@ export default function ShareButton({ game, language, iconOnly = false }: {
   }, [game.start, game.end, game.language, game.clicks, game.time, game.score, language]);
 
   const handleClick = async () => {
+    track('share_click', {
+      placement: iconOnly ? 'history' : 'win_screen',
+      language,
+      clicks: game.clicks,
+      score: game.score,
+    });
     const data = prepared.current ?? await (preparing.current ?? prepareShare(game, language));
     if (await shareResult(data) === 'copied') {
       setCopied(true);

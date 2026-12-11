@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Language } from '../App';
+import { track } from '../utils/analytics';
 import { getTranslation } from '../translations';
 import { gameScore } from '../utils/previousGames';
 import { SCORE_COLOR } from '../utils/shareResult';
@@ -26,6 +28,15 @@ export default function WinScreen({
   language
 }: WinScreenProps) {
   const score = gameScore(linksClicked, timeElapsedMs);
+
+  useEffect(() => {
+    track('win_screen_view', {
+      clicks: linksClicked,
+      duration_sec: Math.round(timeElapsedMs / 1000),
+      score,
+      language,
+    });
+  }, []);
 
   return (
     <div className="bg-white content-stretch flex flex-col items-start relative size-full">

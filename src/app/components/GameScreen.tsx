@@ -5,6 +5,7 @@ import LaunchScreen from './LaunchScreen';
 import WinScreen from './WinScreen';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
 import { createDistanceFinder, wikiNeighbours } from '../utils/wikiDistance';
+import { track } from '../utils/analytics';
 import { savePreviousGame, gameScore } from '../utils/previousGames';
 
 interface GameScreenProps {
@@ -280,6 +281,13 @@ export default function GameScreen({ startArticle, endArticle, onWin, onGiveUp, 
         
         // Increment counter and log
         visitCounterRef.current++;
+        if (visitCounterRef.current === 1) {
+          track('first_link_click', {
+            language,
+            mode: partyUid ? 'party' : 'solo',
+            seconds_since_start: Math.round((Date.now() - startTimeRef.current) / 1000),
+          });
+        }
         setLinksClicked(prev => prev + 1);
         
         const wikiDomain = language === 'ru' ? 'ru.wikipedia.org' : 'en.wikipedia.org';
