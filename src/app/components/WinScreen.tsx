@@ -34,7 +34,7 @@ export default function WinScreen({
       clicks: linksClicked,
       duration_sec: Math.round(timeElapsedMs / 1000),
       score,
-      language,
+      wr_lang: language,
     });
   }, []);
 

@@ -29,7 +29,7 @@ export default function ShareButton({ game, language, iconOnly = false }: {
   const handleClick = async () => {
     track('share_click', {
       placement: iconOnly ? 'history' : 'win_screen',
-      language,
+      wr_lang: language,
       clicks: game.clicks,
       score: game.score,
     });

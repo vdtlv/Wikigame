@@ -283,7 +283,7 @@ export default function GameScreen({ startArticle, endArticle, onWin, onGiveUp, 
         visitCounterRef.current++;
         if (visitCounterRef.current === 1) {
           track('first_link_click', {
-            language,
+            wr_lang: language,
             mode: partyUid ? 'party' : 'solo',
             seconds_since_start: Math.round((Date.now() - startTimeRef.current) / 1000),
           });

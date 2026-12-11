@@ -369,7 +369,7 @@ export default function SetupScreen({ onStartGame, language, onLanguageChange, u
       }
       
       // Both articles are valid, launch the game
-      track('game_start', { launch_source: 'quick_play', language, mode: 'solo' });
+      track('game_start', { launch_source: 'quick_play', wr_lang: language, mode: 'solo' });
       onStartGame(startArticle, endArticle);
     } catch (error) {
       console.error('Validation error:', error);
@@ -378,7 +378,7 @@ export default function SetupScreen({ onStartGame, language, onLanguageChange, u
   };
 
   const handleLaunchPrompt = (prompt: Prompt) => {
-    track('game_start', { launch_source: 'recommended_prompt', language, mode: 'solo' });
+    track('game_start', { launch_source: 'recommended_prompt', wr_lang: language, mode: 'solo' });
     onStartGame(prompt.start, prompt.end);
   };
 
@@ -763,7 +763,7 @@ export default function SetupScreen({ onStartGame, language, onLanguageChange, u
                           {game.won && <ShareButton game={game} language={language} iconOnly />}
                           <button
                             onClick={() => {
-                              track('game_start', { launch_source: 'previous_games', language, mode: 'solo' });
+                              track('game_start', { launch_source: 'previous_games', wr_lang: language, mode: 'solo' });
                               onStartGame(game.start, game.end);
                             }}
                             className="bg-[#303030] relative rounded-[8px] grow lg:grow-0 hover:bg-[#404040] transition-colors"

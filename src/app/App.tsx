@@ -188,7 +188,6 @@ export default function App() {
       
       // Supabase with detectSessionInUrl:true automatically handles the code exchange
       // So we just need to check for an existing session
-      console.log('ℹ️ Supabase will automatically handle OAuth callback');
       await checkSession();
       
     } catch (error) {
@@ -200,7 +199,9 @@ export default function App() {
   // Listen for auth state changes
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      console.log('🔔 Auth state changed:', event);
+      if (event !== 'INITIAL_SESSION') {
+        console.log('🔔 Auth state changed:', event);
+      }
       
       if (session) {
         console.log('🔑 Session ID:', session.access_token.substring(0, 20) + '...');
@@ -342,9 +343,6 @@ export default function App() {
           console.log('👤 Nickname:', profile.nickname);
           console.log('🆔 User ID:', session.user.id);
         }
-      } else {
-        console.log('❌ User is not logged in');
-        console.log('❌ No session found');
       }
     } catch (error) {
       console.error('Error checking session:', error);
